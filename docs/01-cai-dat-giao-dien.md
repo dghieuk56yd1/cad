@@ -2,6 +2,8 @@
 
 **Mục tiêu:** cài FreeCAD, di chuyển trong không gian 3D, hiểu 3 khái niệm Document – Body – Feature.
 
+> Chương này chỉ dạy phần đủ để vẽ robot. Đầy đủ thao tác chung (đo, datum, xuất nhập): [F1](freecad/01-thao-tac-chung.md).
+
 ## 1.1 Cài đặt
 
 Cần FreeCAD **1.0 trở lên** (có Assembly workbench và VarSet).

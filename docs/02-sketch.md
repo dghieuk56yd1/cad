@@ -2,6 +2,8 @@
 
 **Mục tiêu:** vẽ hình 2D **ràng buộc đủ** (0 bậc tự do).
 
+> Chương này chỉ dạy phần đủ để vẽ robot. Toàn bộ công cụ Sketcher: [F2](freecad/02-sketcher.md).
+
 ## 2.1 Vì sao phải ràng buộc đủ
 
 Sketch chưa ràng buộc đủ vẫn dùng được, nhưng khi bạn đổi một kích thước thì phần còn thả lỏng có thể nhảy sang chỗ khác.
