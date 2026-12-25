@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<!-- Macro dùng chung. Không chứa số đo nào: mọi con số lấy từ config/cad.yaml do FreeCAD xuất. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="cad_link" params="cad name prefix mesh_dir">
+    <xacro:property name="L" value="${cad['links'][name]}"/>
+    <xacro:property name="I" value="${L['inertia']}"/>
+    <link name="${prefix}${name}">
+      <inertial>
+        <origin xyz="${' '.join(map(str, L['com']))}" rpy="0 0 0"/>
+        <mass value="${L['mass']}"/>
+        <inertia ixx="${I['ixx']}" ixy="${I['ixy']}" ixz="${I['ixz']}"
+                 iyy="${I['iyy']}" iyz="${I['iyz']}" izz="${I['izz']}"/>
+      </inertial>
+      <visual>
+        <geometry><mesh filename="${mesh_dir}/visual/${name}.stl"/></geometry>
+        <material name="${prefix}${name}_mat"><color rgba="${' '.join(map(str, L['rgba']))}"/></material>
+      </visual>
+      <collision>
+        <geometry><mesh filename="${mesh_dir}/collision/${name}.stl"/></geometry>
+      </collision>
+    </link>
+  </xacro:macro>
+
+  <xacro:macro name="cad_joint" params="cad name prefix">
+    <xacro:property name="J" value="${cad['joints'][name]}"/>
+    <joint name="${prefix}${name}" type="${J['type']}">
+      <parent link="${prefix}${J['parent']}"/>
+      <child link="${prefix}${J['child']}"/>
+      <origin xyz="${' '.join(map(str, J['xyz']))}" rpy="${' '.join(map(str, J['rpy']))}"/>
+      <axis xyz="${' '.join(map(str, J['axis']))}"/>
+      <limit lower="${J['lower']}" upper="${J['upper']}" effort="${J['effort']}" velocity="${J['velocity']}"/>
+      <dynamics damping="${J['damping']}" friction="${J['friction']}"/>
+      <xacro:if value="${'mimic' in J}">
+        <mimic joint="${prefix}${J['mimic']['joint']}" multiplier="${J['mimic']['multiplier']}" offset="${J['mimic']['offset']}"/>
+      </xacro:if>
+    </joint>
+  </xacro:macro>
+
+  <!-- Cả cánh tay: gọi nhiều lần với prefix khác nhau là có robot nhiều tay -->
+  <xacro:macro name="arm3" params="cad mesh_dir parent prefix:='' gripper:=true *origin">
+    <joint name="${prefix}mount" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${prefix}base_link"/>
+      <xacro:insert_block name="origin"/>
+    </joint>
+    <xacro:cad_link cad="${cad}" name="base_link" prefix="${prefix}" mesh_dir="${mesh_dir}"/>
+    <xacro:cad_link cad="${cad}" name="turret_link" prefix="${prefix}" mesh_dir="${mesh_dir}"/>
+    <xacro:cad_link cad="${cad}" name="upper_arm_link" prefix="${prefix}" mesh_dir="${mesh_dir}"/>
+    <xacro:cad_link cad="${cad}" name="forearm_link" prefix="${prefix}" mesh_dir="${mesh_dir}"/>
+    <xacro:cad_joint cad="${cad}" name="joint1" prefix="${prefix}"/>
+    <xacro:cad_joint cad="${cad}" name="joint2" prefix="${prefix}"/>
+    <xacro:cad_joint cad="${cad}" name="joint3" prefix="${prefix}"/>
+    <xacro:if value="${gripper}">
+      <xacro:cad_link cad="${cad}" name="left_finger_link" prefix="${prefix}" mesh_dir="${mesh_dir}"/>
+      <xacro:cad_link cad="${cad}" name="right_finger_link" prefix="${prefix}" mesh_dir="${mesh_dir}"/>
+      <xacro:cad_joint cad="${cad}" name="finger_left" prefix="${prefix}"/>
+      <xacro:cad_joint cad="${cad}" name="finger_right" prefix="${prefix}"/>
+    </xacro:if>
+  </xacro:macro>
+</robot>

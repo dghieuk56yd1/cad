@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!--
+  Có ROS   : xacro arm3.urdf.xacro > arm3.urdf
+  Không ROS: pip install xacro && xacro arm3.urdf.xacro mesh_dir:=../meshes > arm3.urdf
+-->
+<robot name="arm3" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="mesh_dir" default="package://arm3_description/meshes"/>
+  <xacro:arg name="gripper" default="true"/>
+  <xacro:arg name="dual" default="false"/>
+
+  <xacro:include filename="arm3.macros.xacro"/>
+  <xacro:property name="cad" value="${xacro.load_yaml('../config/cad.yaml')}"/>
+
+  <!-- Link gốc rỗng: tránh cảnh báo "root link has inertia" của KDL -->
+  <link name="world"/>
+
+  <xacro:unless value="$(arg dual)">
+    <xacro:arm3 cad="${cad}" mesh_dir="$(arg mesh_dir)" parent="world" gripper="$(arg gripper)">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </xacro:arm3>
+  </xacro:unless>
+
+  <xacro:if value="$(arg dual)">
+    <xacro:arm3 cad="${cad}" mesh_dir="$(arg mesh_dir)" parent="world" prefix="left_" gripper="$(arg gripper)">
+      <origin xyz="0 0.2 0" rpy="0 0 0"/>
+    </xacro:arm3>
+    <xacro:arm3 cad="${cad}" mesh_dir="$(arg mesh_dir)" parent="world" prefix="right_" gripper="$(arg gripper)">
+      <origin xyz="0 -0.2 0" rpy="0 0 0"/>
+    </xacro:arm3>
+  </xacro:if>
+</robot>

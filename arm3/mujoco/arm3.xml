@@ -1,0 +1,96 @@
+<mujoco model="arm3">
+  <compiler angle="radian"/>
+
+  <option integrator="implicitfast"/>
+
+  <size nkey="1"/>
+
+  <asset>
+    <texture type="2d" colorspace="auto" name="grid" builtin="checker" rgb1="0.86 0.88 0.9" rgb2="0.78 0.8 0.83" width="300" height="300"/>
+    <texture type="skybox" colorspace="auto" name="sky" builtin="gradient" rgb1="1 1 1" rgb2="0.65 0.75 0.88" width="256" height="1536"/>
+    <material name="grid" texture="grid" texrepeat="8 8" texuniform="true"/>
+    <mesh name="base_link" content_type="model/stl" file="../arm3_description/meshes/visual/base_link.stl"/>
+    <mesh name="base_link1" content_type="model/stl" file="../arm3_description/meshes/collision/base_link.stl"/>
+    <mesh name="turret_link" content_type="model/stl" file="../arm3_description/meshes/visual/turret_link.stl"/>
+    <mesh name="turret_link1" content_type="model/stl" file="../arm3_description/meshes/collision/turret_link.stl"/>
+    <mesh name="upper_arm_link" content_type="model/stl" file="../arm3_description/meshes/visual/upper_arm_link.stl"/>
+    <mesh name="upper_arm_link1" content_type="model/stl" file="../arm3_description/meshes/collision/upper_arm_link.stl"/>
+    <mesh name="forearm_link" content_type="model/stl" file="../arm3_description/meshes/visual/forearm_link.stl"/>
+    <mesh name="forearm_link1" content_type="model/stl" file="../arm3_description/meshes/collision/forearm_link.stl"/>
+    <mesh name="left_finger_link" content_type="model/stl" file="../arm3_description/meshes/visual/left_finger_link.stl"/>
+    <mesh name="left_finger_link1" content_type="model/stl" file="../arm3_description/meshes/collision/left_finger_link.stl"/>
+    <mesh name="right_finger_link" content_type="model/stl" file="../arm3_description/meshes/visual/right_finger_link.stl"/>
+    <mesh name="right_finger_link1" content_type="model/stl" file="../arm3_description/meshes/collision/right_finger_link.stl"/>
+  </asset>
+
+  <worldbody>
+    <geom name="floor" size="1 1 0.05" type="plane" material="grid"/>
+    <light pos="0.4 -0.6 1.5" dir="-0.185496 0.324617 -0.927478" type="directional"/>
+    <body name="base_link">
+      <inertial pos="0 0 0.019929" quat="0.5 0.5 -0.5 0.5" mass="1.20473" diaginertia="0.00215234 0.00123577 0.00123577"/>
+      <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.25 0.27 0.3 1" density="0" mesh="base_link"/>
+      <geom quat="1 0 0 0" type="mesh" group="3" rgba="0.25 0.27 0.3 1" mesh="base_link1"/>
+      <body name="turret_link" pos="0 0 0.04">
+        <inertial pos="0 0 0.01737" quat="0.707107 0.707107 0 0" mass="0.115174" diaginertia="8.50983e-05 8.14502e-05 7.39787e-05"/>
+        <joint name="joint1" range="-2.96706 2.96706" actuatorfrcrange="-5 5" armature="0.005" damping="0.05" frictionloss="0.02"/>
+        <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.95 0.55 0.15 1" density="0" mesh="turret_link"/>
+        <geom quat="1 0 0 0" type="mesh" group="3" rgba="0.95 0.55 0.15 1" mesh="turret_link1"/>
+        <body name="upper_arm_link" pos="0 0 0.05">
+          <inertial pos="0 0 0.063227" quat="0.707107 0 0 0.707107" mass="0.207616" diaginertia="0.00048325 0.000479496 3.95108e-05"/>
+          <joint name="joint2" range="-1.74533 1.74533" actuatorfrcrange="-5 5" armature="0.005" damping="0.05" frictionloss="0.02" axis="0 1 0"/>
+          <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.2 0.5 0.8 1" density="0" mesh="upper_arm_link"/>
+          <geom quat="1 0 0 0" type="mesh" group="3" rgba="0.2 0.5 0.8 1" mesh="upper_arm_link1"/>
+          <body name="forearm_link" pos="0 0 0.15">
+            <inertial pos="0 0 0.067221" mass="0.093038" diaginertia="0.000181196 0.000176882 1.7757e-05"/>
+            <joint name="joint3" range="-2.35619 2.35619" actuatorfrcrange="-3 3" armature="0.005" damping="0.03" frictionloss="0.01" axis="0 1 0"/>
+            <geom type="mesh" contype="0" conaffinity="0" group="2" rgba="0.85 0.85 0.88 1" density="0" mesh="forearm_link"/>
+            <geom type="mesh" group="3" rgba="0.85 0.85 0.88 1" mesh="forearm_link1"/>
+            <site name="tcp" size="0.004" pos="0 0 0.155" rgba="1 0 0 1"/>
+            <body name="left_finger_link" pos="0 0.001 0.12">
+              <inertial pos="0 0.005 0.0225" quat="0.707107 0 0 0.707107" mass="0.01116" diaginertia="2.25525e-06 1.97625e-06 4.65e-07"/>
+              <joint name="finger_left" type="slide" range="0 0.02" actuatorfrcrange="-10 10" armature="0.05" damping="2" frictionloss="0.1" axis="0 1 0"/>
+              <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.15 0.7 0.45 1" density="0" mesh="left_finger_link"/>
+              <geom size="0.005 0.01 0.0225" pos="0 0.005 0.0225" quat="0.707107 0 0 0.707107" type="box" group="3" rgba="0.15 0.7 0.45 1"/>
+            </body>
+            <body name="right_finger_link" pos="0 -0.001 0.12">
+              <inertial pos="0 -0.005 0.0225" quat="0.707107 0 0 0.707107" mass="0.01116" diaginertia="2.25525e-06 1.97625e-06 4.65e-07"/>
+              <joint name="finger_right" type="slide" range="0 0.02" actuatorfrcrange="-10 10" damping="2" frictionloss="0.1" axis="0 -1 0"/>
+              <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.15 0.7 0.45 1" density="0" mesh="right_finger_link"/>
+              <geom size="0.005 0.01 0.0225" pos="0 -0.005 0.0225" quat="0.707107 0 0 0.707107" type="box" group="3" rgba="0.15 0.7 0.45 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="cube" pos="0.127 0 0.0151">
+      <joint name="cube_free" type="free"/>
+      <geom size="0.012 0.012 0.015" type="box" condim="4" friction="1 0.01" rgba="0.85 0.2 0.2 1" mass="0.02"/>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude name="base_turret" body1="base_link" body2="turret_link"/>
+  </contact>
+
+  <equality>
+    <joint joint1="finger_right" joint2="finger_left"/>
+  </equality>
+
+  <actuator>
+    <general name="joint1" joint="joint1" ctrlrange="-2.96706 2.96706" ctrllimited="true" input="pos" biastype="affine" gainprm="40" biasprm="0 -40 -2"/>
+    <general name="joint2" joint="joint2" ctrlrange="-1.74533 1.74533" ctrllimited="true" input="pos" biastype="affine" gainprm="60" biasprm="0 -60 -3"/>
+    <general name="joint3" joint="joint3" ctrlrange="-2.35619 2.35619" ctrllimited="true" input="pos" biastype="affine" gainprm="30" biasprm="0 -30 -1"/>
+    <general name="finger_left" joint="finger_left" ctrlrange="0 0.02" ctrllimited="true" input="pos" biastype="affine" gainprm="400" biasprm="0 -400 -20"/>
+  </actuator>
+
+  <sensor>
+    <jointpos joint="joint1" name="joint1_pos"/>
+    <jointpos joint="joint2" name="joint2_pos"/>
+    <jointpos joint="joint3" name="joint3_pos"/>
+    <jointpos joint="finger_left" name="finger_left_pos"/>
+  </sensor>
+
+  <keyframe>
+    <key name="home" qpos="0 0 1.5708 0.015 0.015 0.127 0 0.0151 1 0 0 0" ctrl="0 0 1.5708 0.015"/>
+  </keyframe>
+</mujoco>
