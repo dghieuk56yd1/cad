@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+*.FCBak
+*.FCStd1
+arm3/mujoco/arm3.urdf
+MUJOCO_LOG.TXT

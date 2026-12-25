@@ -1,0 +1,19 @@
+{
+  "name": "arm3",
+  "root": "base_link",
+  "links": {
+    "base_link"         : {"color": [0.25, 0.27, 0.3], "material": "Aluminum-6061-T6"},
+    "turret_link"       : {"color": [0.95, 0.55, 0.15], "material": "PLA-Generic"},
+    "upper_arm_link"    : {"color": [0.2, 0.5, 0.8], "material": "PLA-Generic"},
+    "forearm_link"      : {"color": [0.85, 0.85, 0.88], "material": "PLA-Generic"},
+    "left_finger_link"  : {"color": [0.15, 0.7, 0.45], "material": "PLA-Generic"},
+    "right_finger_link" : {"color": [0.15, 0.7, 0.45], "material": "PLA-Generic"}
+  },
+  "joints": {
+    "joint1"       : {"child": "turret_link", "type": "revolute", "lower": -170, "upper": 170, "effort": 5.0, "velocity": 3.0, "damping": 0.05, "friction": 0.02},
+    "joint2"       : {"child": "upper_arm_link", "type": "revolute", "lower": -100, "upper": 100, "effort": 5.0, "velocity": 3.0, "damping": 0.05, "friction": 0.02},
+    "joint3"       : {"child": "forearm_link", "type": "revolute", "lower": -135, "upper": 135, "effort": 3.0, "velocity": 3.0, "damping": 0.03, "friction": 0.01},
+    "finger_left"  : {"child": "left_finger_link", "type": "prismatic", "lower": 0, "upper": 20, "effort": 10.0, "velocity": 0.1, "damping": 2.0, "friction": 0.1},
+    "finger_right" : {"child": "right_finger_link", "type": "prismatic", "lower": 0, "upper": 20, "effort": 10.0, "velocity": 0.1, "damping": 2.0, "friction": 0.1, "mimic": {"joint": "finger_left", "multiplier": 1.0, "offset": 0.0}}
+  }
+}

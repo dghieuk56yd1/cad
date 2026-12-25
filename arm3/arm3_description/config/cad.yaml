@@ -1,0 +1,101 @@
+# FILE SINH TỰ ĐỘNG bởi cad/export_robot.py - đừng sửa tay
+name: arm3
+root: base_link
+links:
+  base_link:
+    mass: 1.204733
+    com: [0.0, 0.0, 0.019929]
+    inertia: {ixx: 0.00123576569, ixy: 0.0, ixz: 0.0, iyy: 0.00123576569, iyz: 0.0, izz: 0.002152335439}
+    rgba: [0.25, 0.27, 0.3, 1.0]
+  turret_link:
+    mass: 0.115174
+    com: [0.0, 0.0, 0.01737]
+    inertia: {ixx: 8.5098292e-05, ixy: 0.0, ixz: 0.0, iyy: 7.3978719e-05, iyz: 0.0, izz: 8.1450195e-05}
+    rgba: [0.95, 0.55, 0.15, 1.0]
+  upper_arm_link:
+    mass: 0.207616
+    com: [0.0, 0.0, 0.063227]
+    inertia: {ixx: 0.000479496295, ixy: 0.0, ixz: 0.0, iyy: 0.000483249993, iyz: 0.0, izz: 3.9510803e-05}
+    rgba: [0.2, 0.5, 0.8, 1.0]
+  forearm_link:
+    mass: 0.093038
+    com: [0.0, 0.0, 0.067221]
+    inertia: {ixx: 0.000181195618, ixy: 0.0, ixz: 0.0, iyy: 0.000176881866, iyz: 0.0, izz: 1.7757008e-05}
+    rgba: [0.85, 0.85, 0.88, 1.0]
+  left_finger_link:
+    mass: 0.01116
+    com: [0.0, 0.005, 0.0225]
+    inertia: {ixx: 1.97625e-06, ixy: 0.0, ixz: 0.0, iyy: 2.25525e-06, iyz: 0.0, izz: 4.65e-07}
+    rgba: [0.15, 0.7, 0.45, 1.0]
+  right_finger_link:
+    mass: 0.01116
+    com: [0.0, -0.005, 0.0225]
+    inertia: {ixx: 1.97625e-06, ixy: 0.0, ixz: 0.0, iyy: 2.25525e-06, iyz: 0.0, izz: 4.65e-07}
+    rgba: [0.15, 0.7, 0.45, 1.0]
+joints:
+  joint1:
+    type: revolute
+    parent: base_link
+    child: turret_link
+    xyz: [0.0, 0.0, 0.04]
+    rpy: [0.0, 0.0, 0.0]
+    axis: [0.0, 0.0, 1.0]
+    lower: -2.96706
+    upper: 2.96706
+    effort: 5.0
+    velocity: 3.0
+    damping: 0.05
+    friction: 0.02
+  joint2:
+    type: revolute
+    parent: turret_link
+    child: upper_arm_link
+    xyz: [0.0, 0.0, 0.05]
+    rpy: [0.0, 0.0, 0.0]
+    axis: [0.0, 1.0, 0.0]
+    lower: -1.745329
+    upper: 1.745329
+    effort: 5.0
+    velocity: 3.0
+    damping: 0.05
+    friction: 0.02
+  joint3:
+    type: revolute
+    parent: upper_arm_link
+    child: forearm_link
+    xyz: [0.0, 0.0, 0.15]
+    rpy: [0.0, 0.0, 0.0]
+    axis: [0.0, 1.0, 0.0]
+    lower: -2.356194
+    upper: 2.356194
+    effort: 3.0
+    velocity: 3.0
+    damping: 0.03
+    friction: 0.01
+  finger_left:
+    type: prismatic
+    parent: forearm_link
+    child: left_finger_link
+    xyz: [0.0, 0.001, 0.12]
+    rpy: [0.0, 0.0, 0.0]
+    axis: [0.0, 1.0, 0.0]
+    lower: 0.0
+    upper: 0.02
+    effort: 10.0
+    velocity: 0.1
+    damping: 2.0
+    friction: 0.1
+  finger_right:
+    type: prismatic
+    parent: forearm_link
+    child: right_finger_link
+    xyz: [0.0, -0.001, 0.12]
+    rpy: [0.0, 0.0, 0.0]
+    axis: [0.0, -1.0, 0.0]
+    lower: 0.0
+    upper: 0.02
+    effort: 10.0
+    velocity: 0.1
+    damping: 2.0
+    friction: 0.1
+    mimic: {joint: finger_left, multiplier: 1.0, offset: 0.0}
