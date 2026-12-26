@@ -1,0 +1,56 @@
+<mujoco model="xe_2_banh">
+  <compiler angle="radian"/>
+
+  <option integrator="implicitfast"/>
+
+  <asset>
+    <texture type="2d" colorspace="auto" name="grid" builtin="checker" rgb1="0.86 0.88 0.9" rgb2="0.78 0.8 0.83" width="300" height="300"/>
+    <texture type="skybox" colorspace="auto" name="sky" builtin="gradient" rgb1="1 1 1" rgb2="0.65 0.75 0.88" width="256" height="1536"/>
+    <material name="grid" texture="grid" texrepeat="5 5" texuniform="true"/>
+    <mesh name="khung" content_type="model/stl" file="../meshes/visual/khung.stl"/>
+    <mesh name="khung1" content_type="model/stl" file="../meshes/collision/khung.stl"/>
+    <mesh name="banh_trai" content_type="model/stl" file="../meshes/visual/banh_trai.stl"/>
+    <mesh name="banh_phai" content_type="model/stl" file="../meshes/visual/banh_phai.stl"/>
+    <mesh name="bi_do" content_type="model/stl" file="../meshes/visual/bi_do.stl"/>
+  </asset>
+
+  <worldbody>
+    <geom name="floor" size="0 0 0.05" type="plane" friction="0.01" material="grid"/>
+    <light pos="0.4 -0.6 1.5" dir="-0.185496 0.324617 -0.927478" type="directional"/>
+    <body name="khung" pos="0 0 0.035">
+      <inertial pos="-0.0241376 0 -0.00171212" quat="0 0.698377 0 0.71573" mass="0.280564" diaginertia="0.00081214 0.000648025 0.000210303"/>
+      <joint name="floating_base" type="free"/>
+      <geom pos="3.19189e-16 0 5.63785e-18" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.349 0.369 0.42 1" density="0" mesh="khung"/>
+      <geom pos="2.84495e-16 0 4.98733e-18" quat="1 0 0 0" type="mesh" group="3" rgba="0.349 0.369 0.42 1" mesh="khung1"/>
+      <body name="banh_trai" pos="0 0.04 0">
+        <inertial pos="0 0.01 0" quat="0.707107 0 0 0.707107" mass="0.0641367" diaginertia="4.11263e-05 2.19314e-05 2.19314e-05"/>
+        <joint name="khop_trai" actuatorfrcrange="-2 2" armature="0.002" damping="0.01" frictionloss="0.01" axis="0 1 0" limited="false"/>
+        <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.949 0.549 0.149 1" density="0" mesh="banh_trai"/>
+        <geom size="0.035 0.008" pos="0 0.01 0" quat="0.707105 -0.707108 0 0" type="cylinder" group="3" rgba="0.949 0.549 0.149 1"/>
+      </body>
+      <body name="banh_phai" pos="0 -0.04 0">
+        <inertial pos="0 -0.01 0" quat="0.707107 0 0 0.707107" mass="0.0641367" diaginertia="4.11263e-05 2.19314e-05 2.19314e-05"/>
+        <joint name="khop_phai" actuatorfrcrange="-2 2" armature="0.002" damping="0.01" frictionloss="0.01" axis="0 1 0" limited="false"/>
+        <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.949 0.549 0.149 1" density="0" mesh="banh_phai"/>
+        <geom size="0.035 0.008" pos="0 -0.01 0" quat="0.707105 -0.707108 0 0" type="cylinder" group="3" rgba="0.949 0.549 0.149 1"/>
+      </body>
+      <body name="bi_do" pos="-0.09 0 -0.015">
+        <inertial pos="0 0 -0.00929412" mass="0.00565118" diaginertia="2.50091e-07 2.50091e-07 2.27643e-07"/>
+        <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" rgba="0.851 0.851 0.878 1" density="0" mesh="bi_do"/>
+        <geom size="0.01" pos="0 0 -0.01" group="3" friction="0.01" rgba="0.851 0.851 0.878 1"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <general name="khop_trai" joint="khop_trai" ctrlrange="-10 10" ctrllimited="true" forcelimited="true" forcerange="-2 2" input="vel" biastype="affine" gainprm="2" biasprm="0 0 -2"/>
+    <general name="khop_phai" joint="khop_phai" ctrlrange="-10 10" ctrllimited="true" forcelimited="true" forcerange="-2 2" input="vel" biastype="affine" gainprm="2" biasprm="0 0 -2"/>
+  </actuator>
+
+  <sensor>
+    <jointpos joint="khop_trai" name="khop_trai_pos"/>
+    <jointvel joint="khop_trai" name="khop_trai_vel"/>
+    <jointpos joint="khop_phai" name="khop_phai_pos"/>
+    <jointvel joint="khop_phai" name="khop_phai_vel"/>
+  </sensor>
+</mujoco>

@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<!-- SINH TỰ ĐỘNG bởi export_assembly.py - đừng sửa tay -->
+<robot name="xe_2_banh">
+  <mujoco><compiler discardvisual="false" fusestatic="false" strippath="false"/></mujoco>
+  <link name="khung">
+    <inertial>
+      <origin xyz="-0.0241376 0 -0.00171212" rpy="0 0 0"/>
+      <mass value="0.280564"/>
+      <inertia ixx="0.000210665" ixy="0" ixz="-1.47637e-05" iyy="0.000648025" iyz="0" izz="0.000811778"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/visual/khung.stl"/></geometry>
+      <material name="khung_mat"><color rgba="0.349 0.369 0.42 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/collision/khung.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="banh_trai">
+    <inertial>
+      <origin xyz="0 0.01 0" rpy="0 0 0"/>
+      <mass value="0.0641367"/>
+      <inertia ixx="2.19314e-05" ixy="0" ixz="0" iyy="4.11263e-05" iyz="0" izz="2.19314e-05"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/visual/banh_trai.stl"/></geometry>
+      <material name="banh_trai_mat"><color rgba="0.949 0.549 0.149 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.01 0" rpy="-1.5708 0 0"/>
+      <geometry><cylinder radius="0.035" length="0.016"/></geometry>
+    </collision>
+  </link>
+  <link name="banh_phai">
+    <inertial>
+      <origin xyz="0 -0.01 0" rpy="0 0 0"/>
+      <mass value="0.0641367"/>
+      <inertia ixx="2.19314e-05" ixy="0" ixz="0" iyy="4.11263e-05" iyz="0" izz="2.19314e-05"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/visual/banh_phai.stl"/></geometry>
+      <material name="banh_phai_mat"><color rgba="0.949 0.549 0.149 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.01 0" rpy="-1.5708 0 0"/>
+      <geometry><cylinder radius="0.035" length="0.016"/></geometry>
+    </collision>
+  </link>
+  <link name="bi_do">
+    <inertial>
+      <origin xyz="0 0 -0.00929412" rpy="0 0 0"/>
+      <mass value="0.00565118"/>
+      <inertia ixx="2.50091e-07" ixy="0" ixz="0" iyy="2.50091e-07" iyz="0" izz="2.27643e-07"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/visual/bi_do.stl"/></geometry>
+      <material name="bi_do_mat"><color rgba="0.851 0.851 0.878 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.01" rpy="0 0 0"/>
+      <geometry><sphere radius="0.01"/></geometry>
+    </collision>
+  </link>
+  <joint name="khop_trai" type="continuous">
+    <parent link="khung"/>
+    <child link="banh_trai"/>
+    <origin xyz="0 0.04 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="2" velocity="10"/>
+    <dynamics damping="0.01" friction="0.01"/>
+  </joint>
+  <joint name="khop_phai" type="continuous">
+    <parent link="khung"/>
+    <child link="banh_phai"/>
+    <origin xyz="0 -0.04 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="2" velocity="10"/>
+    <dynamics damping="0.01" friction="0.01"/>
+  </joint>
+  <joint name="gan_bi" type="fixed">
+    <parent link="khung"/>
+    <child link="bi_do"/>
+    <origin xyz="-0.09 0 -0.015" rpy="0 0 0"/>
+  </joint>
+</robot>

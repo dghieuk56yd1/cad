@@ -3,7 +3,7 @@
 Hai phần, học độc lập được:
 
 - **Phần 1 – FreeCAD đầy đủ chức năng** (F1–F14): từng workbench, từng lệnh, có file mẫu mở ra xem được. Không dính tới robot.
-- **Phần 2 – Robot** (chương 1–13): vẽ cánh tay **arm3** một lần, dùng ở ba nơi: FreeCAD, URDF/Xacro (ROS 2), MuJoCo.
+- **Phần 2 – Robot** (chương 1–14): vẽ cánh tay **arm3** một lần, dùng ở ba nơi: FreeCAD, URDF/Xacro (ROS 2), MuJoCo. Chương 14 làm y vậy với **robot bạn tự vẽ**.
 
 ## Phần 1 – FreeCAD đầy đủ chức năng
 
@@ -47,8 +47,9 @@ Lộ trình theo mục đích: [F14.7](docs/freecad/14-workbench-khac.md#147-h�
 | | [11. MuJoCo](docs/11-mujoco.md) | MJCF, servo, gắp vật |
 | **Nâng cao** | [12. Nối FreeCAD ↔ MuJoCo](docs/12-ket-noi-truc-tiep.md) | Slider FreeCAD lái robot MuJoCo và ngược lại |
 | | [13. Nâng cao & sửa lỗi](docs/13-nang-cao-sua-loi.md) | Collision lõm, cơ cấu kín, bảng tra lỗi |
+| **Robot của bạn** | [14. Robot tự vẽ → URDF, MuJoCo](docs/14-robot-cua-ban.md) | Lắp robot bất kỳ, bấm một macro ra URDF/Xacro, một lệnh ra MuJoCo |
 
-Đã biết FreeCAD (hoặc học xong F1–F4): vào thẳng chương 5. Đã có URDF: vào chương 11.
+Đã biết FreeCAD (hoặc học xong F1–F4): vào thẳng chương 5. Đã có URDF: vào chương 11. Chỉ muốn đưa robot của mình sang mô phỏng: vào chương 14.
 
 ## Chạy thử robot trong 2 phút
 
@@ -80,6 +81,11 @@ arm3/                         robot của Phần 2
 ├── arm3_description/         package ROS 2: urdf/ (xacro), meshes/, config/cad.yaml
 ├── mujoco/                   build_mjcf.py, sim.py, arm3.xml
 └── tests/                    đối chiếu FreeCAD = URDF = MuJoCo
+cad2sim/                      công cụ cho robot tự vẽ (chương 14)
+├── export_assembly.py        macro: Assembly bất kỳ → URDF + Xacro + STL
+├── make_mujoco.py            → file MuJoCo, tự kiểm, mở xem
+├── xe_2_banh/, can_truc/     hai robot mẫu, có sẵn kết quả
+└── build_samples.py          script dựng hai mẫu
 ```
 
 ## Vòng lặp làm việc
@@ -94,4 +100,5 @@ sửa arm3.FCStd ──> export_robot.py ──> cad.yaml + STL ──┬─> xa
 **Phần 1:** mọi file mẫu dựng lại được, không lỗi, trên FreeCAD 1.1.3 và 26.3 (Linux); thể tích, tỉ số truyền, ứng suất đã so với công thức. File `03-part-design-26` chỉ dành cho 26.3. Lệnh có ghi "từ 26.3" không có trong 1.1. Chưa kiểm: các workbench ở F14, nhóm lệnh Points / Reverse Engineering / Inspection, G-code trên máy thật, Windows và macOS.
 
 **Phần 2:** FreeCAD 1.1.3 và 26.3 · MuJoCo 3.5, 3.7, 3.12, 4.2 · xacro 2.2 · ROS 2 Humble (build, robot_state_publisher; chưa mở RViz).
+**Chương 14:** 8 cơ cấu (xe, cần trục, 4 khâu, tay quay, bánh răng, dây đai, cụm lồng nhau, file ngoài) xuất giống nhau trên FreeCAD 1.1.3 và 26.3; MuJoCo 3.3–4.2 (thử 4 cơ cấu); `colcon build` và robot_state_publisher trên Humble. Kéo chuột tới hết giới hạn khớp xoay rồi so với MuJoCo: trùng (1.1.3 cả hai chiều, 26.3 một chiều). Chưa mở RViz.
 FreeCAD 1.0 chưa thử, nhưng script có nhánh dự phòng cho chỗ API khác biệt đã biết.

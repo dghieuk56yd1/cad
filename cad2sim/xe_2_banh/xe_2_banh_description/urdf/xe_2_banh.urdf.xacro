@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!-- File của bạn: script chỉ tạo lần đầu, không ghi đè. Thêm cảm biến, bàn, robot thứ hai ở đây. -->
+<robot name="xe_2_banh" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="mesh_dir" default="package://xe_2_banh_description/meshes"/>
+  <xacro:include filename="xe_2_banh.macro.xacro"/>
+  <!-- base_footprint: điểm trên sàn ngay dưới gốc robot -->
+  <link name="base_footprint"/>
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="${xe_2_banh_root}"/>
+    <origin xyz="0 0 ${xe_2_banh_z}" rpy="0 0 0"/>
+  </joint>
+  <xacro:xe_2_banh mesh_dir="$(arg mesh_dir)"/>
+</robot>

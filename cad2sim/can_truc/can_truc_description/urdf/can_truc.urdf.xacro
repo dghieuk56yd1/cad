@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!-- File của bạn: script chỉ tạo lần đầu, không ghi đè. Thêm cảm biến, bàn, robot thứ hai ở đây. -->
+<robot name="can_truc" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="mesh_dir" default="package://can_truc_description/meshes"/>
+  <xacro:include filename="can_truc.macro.xacro"/>
+  <!-- base_footprint: điểm trên sàn ngay dưới gốc robot -->
+  <link name="base_footprint"/>
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="${can_truc_root}"/>
+    <origin xyz="0 0 ${can_truc_z}" rpy="0 0 0"/>
+  </joint>
+  <xacro:can_truc mesh_dir="$(arg mesh_dir)"/>
+</robot>

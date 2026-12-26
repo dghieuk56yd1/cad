@@ -1,0 +1,14 @@
+{
+  "base": "floating",
+  "links": {
+    "khung": {"density": null, "mass": null, "color": [0.349, 0.369, 0.42], "collision": "mesh", "contact_friction": 1.0},
+    "banh_trai": {"density": null, "mass": null, "color": [0.949, 0.549, 0.149], "collision": "cylinder", "contact_friction": 1.0},
+    "banh_phai": {"density": null, "mass": null, "color": [0.949, 0.549, 0.149], "collision": "cylinder", "contact_friction": 1.0},
+    "bi_do": {"density": null, "mass": null, "color": [0.851, 0.851, 0.878], "collision": "sphere", "contact_friction": 0.01}
+  },
+  "joints": {
+    "khop_trai": {"effort": 2.0, "velocity": 10.0, "damping": 0.01, "friction": 0.01, "actuator": "velocity", "reverse": true},
+    "khop_phai": {"effort": 2.0, "velocity": 10.0, "damping": 0.01, "friction": 0.01, "actuator": "velocity", "reverse": true}
+  },
+  "loops": []
+}

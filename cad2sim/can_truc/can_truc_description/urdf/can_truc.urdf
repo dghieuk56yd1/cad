@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<!-- SINH TỰ ĐỘNG bởi export_assembly.py - đừng sửa tay -->
+<robot name="can_truc">
+  <mujoco><compiler discardvisual="false" fusestatic="false" strippath="false"/></mujoco>
+  <link name="de">
+    <inertial>
+      <origin xyz="0 0 0.0286207" rpy="0 0 0"/>
+      <mass value="0.614967"/>
+      <inertia ixx="0.000922826" ixy="0" ixz="0" iyy="0.000922826" iyz="0" izz="0.000551615"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/visual/de.stl"/></geometry>
+      <material name="de_mat"><color rgba="0.3 0.3 0.3 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/collision/de.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="can">
+    <inertial>
+      <origin xyz="0.054462 0 0.015" rpy="0 0 0"/>
+      <mass value="0.117356"/>
+      <inertia ixx="1.34043e-05" ixy="0" ixz="0" iyy="0.000362232" iyz="0" izz="0.000363917"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/visual/can.stl"/></geometry>
+      <material name="can_mat"><color rgba="0.949 0.549 0.149 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/collision/can.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="truc_z">
+    <inertial>
+      <origin xyz="0 0 0.0503536" rpy="0 0 0"/>
+      <mass value="0.0661599"/>
+      <inertia ixx="8.83556e-05" ixy="0" ixz="0" iyy="8.83556e-05" iyz="0" izz="2.31731e-06"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/visual/truc_z.stl"/></geometry>
+      <material name="truc_z_mat"><color rgba="0.3 0.3 0.3 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/collision/truc_z.stl"/></geometry>
+    </collision>
+  </link>
+  <joint name="xoay" type="revolute">
+    <parent link="de"/>
+    <child link="can"/>
+    <origin xyz="0 0 0.12" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.0944" upper="2.0944" effort="2" velocity="5"/>
+    <dynamics damping="0.01" friction="0.01"/>
+  </joint>
+  <joint name="nang" type="prismatic">
+    <parent link="can"/>
+    <child link="truc_z"/>
+    <origin xyz="0.15 0 0.005" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.07" upper="0" effort="50" velocity="0.2"/>
+    <dynamics damping="1" friction="0.1"/>
+  </joint>
+</robot>

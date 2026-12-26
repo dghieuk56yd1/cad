@@ -90,6 +90,6 @@ Cả 6 mẫu đã chạy và so với công thức trên 1.1.3 và 26.3, sai s�
 3. Ghép hai bánh răng 24 và 48 răng, m = 2 (khoảng cách trục 72 mm), cho quay.
 4. Làm cơ cấu Geneva hoặc cam bằng *Distance Joint* giữa hai mặt trụ.
 
-Robot nhiều khớp: [chương 6](../06-chuyen-dong-freecad.md).
+Đưa bản lắp ráp sang URDF và MuJoCo: [chương 14](../14-robot-cua-ban.md). Robot nhiều khớp có slider: [chương 6](../06-chuyen-dong-freecad.md).
 
 [← F8](08-bang-tinh-bieu-thuc-link.md) · [F10. TechDraw →](10-techdraw.md)

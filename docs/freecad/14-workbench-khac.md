@@ -80,6 +80,6 @@ Addon do cộng đồng viết, chạy với toàn quyền của bạn: chỉ c�
 | In 3D, đồ gia dụng | F2 → F3 → F4 → F11 → F13 |
 | Mẫu mã, vỏ hộp | F2 → F7 → F5 → F11 |
 | Kiến trúc | F1 → F6 → F14 → F10 |
-| Robot | F2 → F3 → F9 → [phần Robot](../05-cau-truc-robot.md) |
+| Robot | F2 → F3 → F9 → [robot của bạn](../14-robot-cua-ban.md) → [arm3](../05-cau-truc-robot.md) |
 
 [← F13](13-cam-in-3d.md) · [Mục lục](../../README.md)

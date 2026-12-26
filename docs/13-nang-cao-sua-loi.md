@@ -98,4 +98,4 @@ Thêm khớp **cổ tay** `joint4` (xoay quanh trục dọc cẳng tay) vào arm
 4. `build_mjcf.py`: thêm `joint4` vào `KP`, `KV` và keyframe; dời site `tcp`.
 5. Chạy lại test. FK xanh là bạn đã làm chủ cả chuỗi.
 
-[← Chương 12](12-ket-noi-truc-tiep.md) · [Mục lục](../README.md)
+[← Chương 12](12-ket-noi-truc-tiep.md) · [Chương 14 →](14-robot-cua-ban.md)
