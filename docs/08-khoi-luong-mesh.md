@@ -67,6 +67,10 @@ Vì vậy trục khớp trong URDF không thể lệch với thứ bạn thấy 
 
 ## 8.5 Áp dụng cho robot của bạn
 
+**Cách dễ:** lắp bằng Assembly rồi bấm một macro, không phải sửa script: [chương 14](14-robot-cua-ban.md).
+
+**Cách của arm3** (model tham số, có slider):
+
 1. Dựng cây Part + `Dim` + `Q` như chương 5.
 2. Sửa `robot.json`: `links` (tên Part, màu, vật liệu) và `joints` (tên biến trong `Q`, link con, giới hạn).
 3. Đổi tên file `arm3.FCStd` và thư mục `PKG` trong `export_robot.py`.

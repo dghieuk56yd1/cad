@@ -2,6 +2,8 @@
 
 **Mục tiêu:** đổi `L1` từ 150 thành 170 một lần, mọi thứ từ bản vẽ tới mô phỏng đổi theo.
 
+> Chương này chỉ dạy phần đủ để vẽ robot. Đầy đủ bảng tính, biểu thức, Link: [F8](freecad/08-bang-tinh-bieu-thuc-link.md).
+
 ## 4.1 VarSet – hộp chứa biến
 
 **Edit > Create > Variable Set** (hoặc nút `{}` trên toolbar) → đặt tên `Dim` → thêm biến:

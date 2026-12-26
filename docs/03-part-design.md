@@ -2,6 +2,8 @@
 
 **Mục tiêu:** từ sketch ra khối 3D, vẽ xong một link thật của robot.
 
+> Chương này chỉ dạy phần đủ để vẽ robot. Toàn bộ công cụ Part Design: [F3](freecad/03-part-design.md).
+
 ## 3.1 Bộ lệnh cốt lõi
 
 | Lệnh | Việc |

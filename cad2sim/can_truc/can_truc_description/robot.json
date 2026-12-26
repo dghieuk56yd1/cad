@@ -1,0 +1,13 @@
+{
+  "base": "fixed",
+  "links": {
+    "de": {"density": null, "mass": null, "color": [0.3, 0.3, 0.3], "collision": "mesh", "contact_friction": 1.0},
+    "can": {"density": null, "mass": null, "color": [0.949, 0.549, 0.149], "collision": "mesh", "contact_friction": 1.0},
+    "truc_z": {"density": null, "mass": null, "color": [0.3, 0.3, 0.3], "collision": "mesh", "contact_friction": 1.0}
+  },
+  "joints": {
+    "xoay": {"effort": 2.0, "velocity": 5.0, "damping": 0.01, "friction": 0.01, "actuator": "position", "reverse": false},
+    "nang": {"effort": 50.0, "velocity": 0.2, "damping": 1.0, "friction": 0.1, "actuator": "position", "reverse": false}
+  },
+  "loops": []
+}
